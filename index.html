@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="The official personal biography of Nathan Erhomosene Okitikpi: a Nigerian student, technology enthusiast, aspiring entrepreneur and creative thinker.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="profile">
+  <meta property="og:image" content="nathan-portrait.webp">
+  <meta property="og:title" content="Nathan Erhomosene Okitikpi | Personal Biography">
+  <meta property="og:description" content="Learn about Nathan's interests in technology, entrepreneurship, creativity and personal development.">
+  <title>Nathan Erhomosene Okitikpi | Personal Biography</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --surface: #11110f;
+      --surface-2: #171612;
+      --gold: #d7b66a;
+      --gold-light: #f0d99b;
+      --text: #f5f2eb;
+      --muted: #b9b5aa;
+      --line: rgba(215,182,106,.22);
+      --content: 1100px;
+      --radius: 14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 8%, rgba(151,111,37,.10), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; z-index: 20;
+      padding: 10px 14px; background: var(--gold); color: #111; border-radius: 6px;
+    }
+    .skip-link:focus { top: 12px; }
+    .container { width: min(var(--content), calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(9,9,9,.91);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .wordmark {
+      color: var(--gold-light); text-decoration: none; font-weight: 850;
+      font-size: 1rem; letter-spacing: .19em;
+    }
+    .nav-links { display: flex; align-items: center; gap: clamp(13px, 2.7vw, 30px); }
+    .nav-links a {
+      color: #d2cec4; text-decoration: none; font-size: .88rem;
+      transition: color .18s ease;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .hero { min-height: 650px; display: grid; align-items: center; position: relative; overflow: hidden; }
+    .hero::after {
+      content: ""; position: absolute; width: min(48vw, 570px); aspect-ratio: 1;
+      right: -8%; top: 13%; border: 1px solid rgba(215,182,106,.17);
+      border-radius: 50%; box-shadow: 0 0 0 48px rgba(215,182,106,.025), 0 0 0 96px rgba(215,182,106,.018);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; padding: 90px 0 100px; max-width: 850px; }
+    .eyebrow, .section-kicker {
+      color: var(--gold); text-transform: uppercase; letter-spacing: .2em;
+      font-size: .72rem; font-weight: 750;
+    }
+    h1 {
+      margin: 22px 0 20px; max-width: 850px;
+      font-size: clamp(2.55rem, 7.3vw, 5.9rem);
+      line-height: 1.035; letter-spacing: -.055em; font-weight: 760;
+    }
+    h1 span { color: var(--gold-light); }
+    .hero-lead { max-width: 650px; color: var(--muted); font-size: clamp(1.04rem, 2vw, 1.2rem); margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .button {
+      min-height: 46px; display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 19px; border: 1px solid var(--gold); border-radius: 5px;
+      background: var(--gold); color: #111; text-decoration: none;
+      font-size: .9rem; font-weight: 750; transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--gold-light); }
+    .button.secondary { background: transparent; color: var(--gold-light); }
+    main section { border-top: 1px solid var(--line); padding: 88px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 30px; }
+    h2 { margin: 9px 0 0; font-size: clamp(1.9rem, 4.4vw, 3rem); line-height: 1.14; letter-spacing: -.035em; }
+    .bio { max-width: 820px; margin: 0; color: #c8c3b8; font-size: 1.08rem; }
+    .bio + .bio { margin-top: 17px; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 17px; }
+    .card {
+      min-height: 190px; padding: 25px 26px;
+      background: linear-gradient(145deg, rgba(26,25,21,.94), rgba(14,14,13,.98));
+      border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .card-number { color: var(--gold); font-size: .72rem; font-weight: 750; letter-spacing: .16em; }
+    h3 { margin: 12px 0 8px; font-size: 1.17rem; }
+    .card p { color: var(--muted); margin: 0; font-size: .96rem; }
+    .vision-panel {
+      max-width: 850px; padding: 28px 30px;
+      background: linear-gradient(110deg, rgba(215,182,106,.09), rgba(215,182,106,.015));
+      border: 1px solid var(--line); border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      color: #e2ded4; font-size: clamp(1.05rem, 2vw, 1.24rem);
+    }
+    .note { color: #928d82; font-size: .84rem; margin-top: 24px; }
+    footer { border-top: 1px solid var(--line); padding: 27px 0 38px; color: #928d82; font-size: .84rem; }
+    footer strong { color: var(--gold-light); font-weight: 650; }
+
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 350px); align-items: center; gap: clamp(28px, 5vw, 70px); }
+    .portrait-wrap { width: min(100%, 350px); justify-self: end; padding: 8px; border: 1px solid var(--line); border-radius: 18px; background: rgba(215,182,106,.06); box-shadow: 0 22px 70px rgba(0,0,0,.35); }
+    .portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border-radius: 12px; background: #fff; }
+    @media (max-width: 680px) { .hero-layout { grid-template-columns: 1fr; gap: 28px; } .portrait-wrap { justify-self: start; width: min(68vw, 270px); } }
+    @media (max-width: 680px) {
+      .container { width: min(var(--content), calc(100% - 32px)); }
+      .nav { min-height: 68px; gap: 12px; }
+      .wordmark { font-size: .88rem; letter-spacing: .14em; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .76rem; }
+      .hero { min-height: 570px; }
+      .hero::after { width: 78vw; right: -35%; top: 8%; }
+      .hero-content { padding: 80px 0 90px; }
+      main section { padding: 68px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+    }
+    @media (max-width: 390px) {
+      .nav-links { gap: 8px; }
+      .nav-links a { font-size: .7rem; }
+      .wordmark { font-size: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="Nathan home">NATHAN.</a>
+      <div class="nav-links">
+        <a href="#biography">Biography</a>
+        <a href="#interests">Interests</a>
+        <a href="#vision">Vision</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="page-title">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <div class="eyebrow">Personal biography</div>
+          <h1 id="page-title">Nathan Erhomosene <span>Okitikpi</span></h1>
+          <p class="hero-lead">A Nigerian student with an interest in technology, entrepreneurship, creativity and lifelong learning.</p>
+          <div class="hero-actions">
+            <a class="button" href="#biography">Read my biography</a>
+            <a class="button secondary" href="#interests">Explore my interests</a>
+          </div>
+        </div>
+        <div class="portrait-wrap">
+          <img class="portrait" src="nathan-portrait.webp" alt="Nathan Erhomosene Okitikpi in formalwear" width="1200" height="1500" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="biography" aria-labelledby="bio-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">01 / Biography</div>
+          <h2 id="bio-title">Getting to know Nathan.</h2>
+        </div>
+        <p class="bio">Nathan Erhomosene Okitikpi is a Nigerian student, technology enthusiast, aspiring entrepreneur and creative thinker. He is interested in learning about new ideas, understanding how technology works and exploring opportunities to develop useful skills.</p>
+        <p class="bio">His interests include smartphones and digital innovation, business and entrepreneurship, creative design, gaming, entertainment and personal development. He values curiosity, learning and steady improvement as he works towards his future goals.</p>
+        <p class="note">This biography focuses on interests and aspirations. It does not publish private contact, school or home-location details.</p>
+      </div>
+    </section>
+
+    <section id="interests" aria-labelledby="interests-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">02 / Interests</div>
+          <h2 id="interests-title">A curious mind, many interests.</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-number">01 — TECHNOLOGY</div>
+            <h3>Technology & innovation</h3>
+            <p>Exploring smartphones, digital tools, new technology and the ways innovation shapes everyday life.</p>
+          </article>
+          <article class="card">
+            <div class="card-number">02 — ENTREPRENEURSHIP</div>
+            <h3>Business & ideas</h3>
+            <p>Learning about entrepreneurship, product promotion and the foundations of building useful business skills.</p>
+          </article>
+          <article class="card">
+            <div class="card-number">03 — CREATIVITY</div>
+            <h3>Design & personal branding</h3>
+            <p>Enjoying visual concepts, graphic design, photography and creative ways to communicate ideas.</p>
+          </article>
+          <article class="card">
+            <div class="card-number">04 — LEARNING</div>
+            <h3>Education & personal growth</h3>
+            <p>Working to strengthen knowledge, learn new skills and keep developing through experience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vision" aria-labelledby="vision-title">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">03 / Vision</div>
+          <h2 id="vision-title">Learning today. Building for tomorrow.</h2>
+        </div>
+        <div class="vision-panel">To keep learning, stay curious, recognise worthwhile opportunities and develop the skills and creativity needed to make a positive contribution in the future.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 <strong>Nathan Erhomosene Okitikpi</strong>. Personal biography.</div>
+  </footer>
+</body>
+</html>
